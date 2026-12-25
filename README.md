@@ -38,77 +38,37 @@ It combines semantic retrieval, keyword search, reranking, and LLM-generated res
 
 ```text
 
+\## Architecture
 
 
-User
 
-&#x20;|
+```mermaid
 
-&#x20;v
+flowchart TD
 
-React Frontend
+&#x20;   A\[User] --> B\[React Frontend]
 
-&#x20;|
+&#x20;   B --> C\[FastAPI Backend]
 
-&#x20;v
+&#x20;   C --> D\[LangGraph Agent]
 
-FastAPI Backend
+&#x20;   D --> E\[Query Classification]
 
-&#x20;|
+&#x20;   E --> F\[Hybrid Retrieval]
 
-&#x20;v
+&#x20;   F --> G\[FAISS + BM25]
 
-LangGraph Agent
+&#x20;   G --> H\[Cross-Encoder Reranking]
 
-&#x20;|
+&#x20;   H --> I\[Groq LLM]
 
-&#x20;+-----------------------+
+&#x20;   I --> J\[Grounded Response with Citations]
 
-&#x20;|                       |
+&#x20;   
 
-&#x20;v                       v
+&#x20;   D --> K\[Policy Summary]
 
-Query Classification   Tool Routing
-
-&#x20;|                       |
-
-&#x20;v                       v
-
-Hybrid Retrieval       Policy Summary
-
-&#x20;|                       |
-
-&#x20;+-----------+-----------+
-
-&#x20;            |
-
-&#x20;            v
-
-&#x20;      FAISS + BM25
-
-&#x20;            |
-
-&#x20;            v
-
-&#x20;     Cross-Encoder
-
-&#x20;       Reranking
-
-&#x20;            |
-
-&#x20;            v
-
-&#x20;       Groq LLM
-
-&#x20;            |
-
-&#x20;            v
-
-&#x20;    Grounded Response
-
-&#x20;      with Citations
-
-```
+``````
 
 
 
