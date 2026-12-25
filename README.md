@@ -38,93 +38,75 @@ It combines semantic retrieval, keyword search, reranking, and LLM-generated res
 
 ```text
 
-&#x20;                User
 
-&#x20;                 |
 
-&#x20;                 v
+User
 
-&#x20;         React Frontend
+&#x20;|
 
-&#x20;                 |
+&#x20;v
 
-&#x20;                 v
+React Frontend
 
-&#x20;            FastAPI
+&#x20;|
 
-&#x20;                 |
+&#x20;v
 
-&#x20;                 v
+FastAPI Backend
 
-&#x20;         LangGraph Agent
+&#x20;|
 
-&#x20;                 |
+&#x20;v
 
-&#x20;          Query Classification
+LangGraph Agent
 
-&#x20;                 |
+&#x20;|
 
-&#x20;         +-------+--------+
+&#x20;+-----------------------+
 
-&#x20;         |                |
+&#x20;|                       |
 
-&#x20;         v                v
+&#x20;v                       v
 
-&#x20;     Policy Q\&A       Summary
+Query Classification   Tool Routing
 
-&#x20;         |
+&#x20;|                       |
 
-&#x20;         v
+&#x20;v                       v
 
-&#x20;    Hybrid Retrieval
+Hybrid Retrieval       Policy Summary
 
-&#x20;         |
+&#x20;|                       |
 
-&#x20;    +----+-----+
+&#x20;+-----------+-----------+
 
-&#x20;    |          |
+&#x20;            |
 
-&#x20;    v          v
+&#x20;            v
 
-&#x20;  FAISS       BM25
+&#x20;      FAISS + BM25
 
-&#x20; Search      Search
+&#x20;            |
 
-&#x20;    |          |
-
-&#x20;    +----+-----+
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;  Reciprocal Rank Fusion
-
-&#x20;         |
-
-&#x20;         v
+&#x20;            v
 
 &#x20;     Cross-Encoder
 
-&#x20;      Reranking
+&#x20;       Reranking
 
-&#x20;         |
+&#x20;            |
 
-&#x20;         v
+&#x20;            v
 
-&#x20;   Relevant Passages
+&#x20;       Groq LLM
 
-&#x20;         |
+&#x20;            |
 
-&#x20;         v
+&#x20;            v
 
-&#x20;      Groq LLM
+&#x20;    Grounded Response
 
-&#x20;         |
-
-&#x20;         v
-
-&#x20;  Answer with Sources
+&#x20;      with Citations
 
 ```
 
