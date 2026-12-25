@@ -1,0 +1,25 @@
+# Secrets
+.env
+**/.env
+*.pem
+
+# Python
+**/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node
+**/node_modules/
+**/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+# Private policy data and generated embeddings
+data/*
+!data/.gitkeep

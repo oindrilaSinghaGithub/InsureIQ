@@ -1,0 +1,21 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: insureiq-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: insureiq-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
